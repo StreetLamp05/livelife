@@ -45,6 +45,8 @@ void Board::next() {
                 next_.at(i).at(j) = 0;
             } else if ((neighbors == 2 or neighbors == 3) and curr_.at(i).at(j) == 1) { // stay alive
                 next_.at(i).at(j) = 1;
+            } else {
+                next_.at(i).at(j) = 0;
             }
         }
     }
