@@ -5,6 +5,12 @@
 #include "life.h"
 using namespace std;
 
+/**
+ * Board constructor
+ * @param row num rows
+ * @param col num cols
+ * @param start_positions list of living cells
+ */
 Board::Board(int row, int col, const vector<pair<int,int>>& start_positions)
     : rows_(row), cols_(col),
     curr_(row, vector<int>(col, 0)),
@@ -15,8 +21,27 @@ Board::Board(int row, int col, const vector<pair<int,int>>& start_positions)
     }
 }
 
-void Board::next() {
 
+/**
+ * From current board, create next board using game of life rules:
+ * 1) Every cell with 4 + neighbors dies
+ * 2) Every cell with 2-3 neighbors survives
+ * 3) Every cell that is dead with == 3 neighbors becomes alive (life!)
+ * Then set next board as current
+ */
+void Board::next() {
+    for (int i = 0; i < rows_; i++) {
+        for (int j = 0; j < cols_; j++) {
+            int neighbors = countNeighbors_(i, j);
+            if (neighbors == 3 and curr_.at(i).at(j) == 1) {
+                next_.at(i).at(j) = 1;
+            } if (neighbors >= 4) {
+                next_.at(i).at(j) = 0;
+            } else if (neighbors == 2 or neighbors == 3) {
+                break;
+            }
+        }
+    }
 }
 
 void Board::draw() const {
