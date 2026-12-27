@@ -6,6 +6,8 @@
 
 #include <iostream>
 #include <ostream>
+#include <array>
+
 using namespace std;
 
 /**
@@ -77,39 +79,17 @@ int Board::countNeighbors_(int row, int col) const {
     s_row = (row - 1 < 0) ? rows_ - 1 : row - 1;
     s_col = (col - 1 < 0) ? cols_ - 1 : col - 1;
 
-    // top left
-    if (curr_.at(a_row).at(s_col) == 1) {
-        count += 1;
-    }
-    // top
-    if (curr_.at(a_row).at(col) == 1) {
-        count += 1;
-    }
-    // top right
-    if (curr_.at(a_row).at(a_col) == 1) {
-        count += 1;
-    }
-    // left
-    if (curr_.at(row).at(s_col) == 1) {
-        count += 1;
-    }
-    // right
-    if (curr_.at(row).at(a_col) == 1) {
-        count += 1;
-    }
-    // bottom left
-    if (curr_.at(s_row).at(s_col) == 1) {
-        count += 1;
-    }
-    // bottom
-    if (curr_.at(s_row).at(col) == 1) {
-        count += 1;
-    }
-    // bottom right
-    if (curr_.at(s_row).at(a_col) == 1) {
-        count += 1;
-    }
+    array<int, 3> rows = {s_row, row, a_row};
+    array<int, 3> cols = {s_col, col, a_col};
 
+    for (auto r : rows) {
+        for (auto c : cols) {
+            if (r == row and c == col) continue;
+            if (curr_.at(r).at(c) == 1) {
+                count++;
+            }
+        }
+    }
 
     return count;
 }
