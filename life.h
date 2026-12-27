@@ -22,8 +22,7 @@ private:
     std::vector<std::vector<int>> curr_;
     std::vector<std::vector<int>> next_;
 
-    int countNeighbors(int row, int col) const;
-    
+    int countNeighbors_(int row, int col) const;
 
 };
 
