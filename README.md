@@ -1,6 +1,5 @@
 game of life lol
 
-read: [https://www.ibiblio.org/lifepatterns/october1970.html](https://www.ibiblio.org/lifepatterns/october1970.html)
 
 compile:
 ```shell
@@ -10,6 +9,10 @@ run:
 ```shell
 ./bin/livelife
 ```
+
+
+read: [https://www.ibiblio.org/lifepatterns/october1970.html](https://www.ibiblio.org/lifepatterns/october1970.html)
+
 
 from the above article : 
 
