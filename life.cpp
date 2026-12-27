@@ -7,6 +7,7 @@
 #include <iostream>
 #include <ostream>
 #include <array>
+#include <utility>
 
 using namespace std;
 
@@ -38,15 +39,16 @@ void Board::next() {
     for (int i = 0; i < rows_; i++) {
         for (int j = 0; j < cols_; j++) {
             int neighbors = countNeighbors_(i, j);
-            if (neighbors == 3 and curr_.at(i).at(j) == 1) {
+            if (neighbors == 3 and curr_.at(i).at(j) == 0) { // create life
                 next_.at(i).at(j) = 1;
-            } if (neighbors >= 4) {
+            } else if (neighbors >= 4 or neighbors < 2) { // overcrowding / isolation
                 next_.at(i).at(j) = 0;
-            } else if (neighbors == 2 or neighbors == 3) {
-                break;
+            } else if ((neighbors == 2 or neighbors == 3) and curr_.at(i).at(j) == 1) { // stay alive
+                next_.at(i).at(j) = 1;
             }
         }
     }
+    swap(curr_, next_); // swap curr_ , next_ pointers
 }
 
 /**
