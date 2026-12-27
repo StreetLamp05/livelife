@@ -11,6 +11,8 @@ run:
 ./bin/livelife
 ```
 
+from the above article : 
+
 rules: 
 > Conways genetic laws are delightfully simple. First note that each cell of the checkerboard (assumed to be an infinite plane) has eight neighboring cells, four adjacent orthogonally, four adjacent diagonally. The rules are:
 >1. Survivals. Every counter with two or three neighboring counters survives for the next generation.
