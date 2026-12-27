@@ -30,7 +30,7 @@ Board::Board(int row, int col, const vector<pair<int,int>>& start_positions)
 
 /**
  * From current board, create next board using game of life rules:
- * 1) Every cell with 4 + neighbors dies
+ * 1) Every cell with 4 + neighbors dies (overcrowding) or < 2 neighbors dies (isolation)
  * 2) Every cell with 2-3 neighbors survives
  * 3) Every cell that is dead with == 3 neighbors becomes alive (life!)
  * Then set next board as current
