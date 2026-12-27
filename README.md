@@ -2,6 +2,14 @@ game of life lol
 
 read: [https://www.ibiblio.org/lifepatterns/october1970.html](https://www.ibiblio.org/lifepatterns/october1970.html)
 
+compile:
+```shell
+mkdir -p bin && clang++ -std=c++20 -Wall -Wextra -g -v main.cpp life.cpp -o bin/livelife
+```
+run: 
+```shell
+./bin/livelife
+```
 
 rules: 
 > Conways genetic laws are delightfully simple. First note that each cell of the checkerboard (assumed to be an infinite plane) has eight neighboring cells, four adjacent orthogonally, four adjacent diagonally. The rules are:
