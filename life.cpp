@@ -3,6 +3,9 @@
 //
 
 #include "life.h"
+
+#include <iostream>
+#include <ostream>
 using namespace std;
 
 /**
@@ -45,7 +48,12 @@ void Board::next() {
 }
 
 void Board::draw() const {
-
+    for (int i = 0; i < rows_; i++) {
+        for (int j = 0; j < cols_; j++) {
+            cout << curr_.at(i).at(j);
+        }
+        cout << endl;
+    }
 }
 
 
